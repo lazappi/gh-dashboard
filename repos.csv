@@ -17,10 +17,10 @@ lazappi,calc,lazappi/calc,0,1,0,0,FALSE,https://github.com/lazappi/calc,NA,NA,NA
 lazappi,chezmoi-dotfiles,lazappi/chezmoi-dotfiles,1,1,0,0,FALSE,https://github.com/lazappi/chezmoi-dotfiles,NA,NA,NA
 lazappi,clamour,lazappi/clamour,5,0,1,1,FALSE,https://github.com/lazappi/clamour,NA,NA,NA
 lazappi,clamour-example,lazappi/clamour-example,0,0,0,0,FALSE,https://github.com/lazappi/clamour-example,NA,NA,NA
-lazappi,clustree,lazappi/clustree,261,4,13,16,FALSE,https://github.com/lazappi/clustree,NA,NA,NA
+lazappi,clustree,lazappi/clustree,261,4,14,17,FALSE,https://github.com/lazappi/clustree,NA,NA,NA
 lazappi,cookiecutter-r-analysis,lazappi/cookiecutter-r-analysis,18,1,0,5,FALSE,https://github.com/lazappi/cookiecutter-r-analysis,NA,NA,NA
 lazappi,doilinker,lazappi/doilinker,5,1,2,0,FALSE,https://github.com/lazappi/doilinker,NA,NA,NA
-lazappi,gh-dashboard,lazappi/gh-dashboard,1,1,0,1,FALSE,https://github.com/lazappi/gh-dashboard,f0fdc2d1a1cd5ba1c2277a4df93f80dd3bfd8d1a,Re-build status page,[![](https://github.com/lazappi/gh-dashboard/workflows/Render%20Status/badge.svg)](https://github.com/lazappi/gh-dashboard/actions/runs/51260235098)
+lazappi,gh-dashboard,lazappi/gh-dashboard,1,1,0,1,FALSE,https://github.com/lazappi/gh-dashboard,a72c3cb957a3c2ca6fcf654d6da9834a7585219a,Re-build status page,[![](https://github.com/lazappi/gh-dashboard/workflows/Render%20Status/badge.svg)](https://github.com/lazappi/gh-dashboard/actions/runs/51522027120)
 lazappi,gi2017-twitter,lazappi/gi2017-twitter,0,1,0,0,FALSE,https://github.com/lazappi/gi2017-twitter,NA,NA,NA
 lazappi,gi2018-twitter,lazappi/gi2018-twitter,0,1,0,1,FALSE,https://github.com/lazappi/gi2018-twitter,NA,NA,NA
 lazappi,git-cleanup,lazappi/git-cleanup,1,1,0,0,FALSE,https://github.com/lazappi/git-cleanup,NA,NA,NA
@@ -54,8 +54,8 @@ lazappi,wcplot,lazappi/wcplot,0,1,0,0,FALSE,https://github.com/lazappi/wcplot,NA
 lazappi,workshop-notes,lazappi/workshop-notes,0,1,0,0,FALSE,https://github.com/lazappi/workshop-notes,NA,NA,NA
 scRNA-tools,scRNA-tools,scRNA-tools/scRNA-tools,344,18,9,87,FALSE,https://github.com/scRNA-tools/scRNA-tools,28edc07db90393018dfbfa522a3b892e4c3f52c4,"Merge pull request #309 from dnncha/codex/add-dotmatch
 
-Add DotMatch for CRISPR guide-capture assignment",[![](https://github.com/scRNA-tools/scRNA-tools/workflows/Build-site/badge.svg)](https://github.com/scRNA-tools/scRNA-tools/actions/runs/51028213691)
-scverse,anndataR,scverse/anndataR,201,10,61,27,FALSE,https://github.com/scverse/anndataR,6f81849db979caeafa2d07641e79119fc42f0c74,"Work around the Windows setup failure and use a percentage threshold for memory benchmarks (#630)
+Add DotMatch for CRISPR guide-capture assignment",[![](https://github.com/scRNA-tools/scRNA-tools/workflows/Build-site/badge.svg)](https://github.com/scRNA-tools/scRNA-tools/actions/runs/51301245763)
+scverse,anndataR,scverse/anndataR,201,10,61,28,FALSE,https://github.com/scverse/anndataR,6f81849db979caeafa2d07641e79119fc42f0c74,"Work around the Windows setup failure and use a percentage threshold for memory benchmarks (#630)
 
 * Only consider binary packages while setting up R on Windows
 
@@ -64,7 +64,7 @@ BiocManager::install(version = ""3.25"") stops in the setup-bioc action with ""s
 * Use a percentage threshold for the memory benchmarks
 
 Memory is the same from run to run, so the t-test raised an alert for increases of 0.03% and 1%. Alert on an increase of more than 5% instead.",[![](https://github.com/scverse/anndataR/workflows/R-CMD-check-bioc/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910866) [![](https://github.com/scverse/anndataR/workflows/Benchmarks%20(base)/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910826) [![](https://github.com/scverse/anndataR/workflows/lint/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910816) [![](https://github.com/scverse/anndataR/workflows/pkgdown/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910834) [![](https://github.com/scverse/anndataR/workflows/test-coverage.yaml/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910859)
-scverse,anndataR,scverse/anndataR,201,10,61,27,FALSE,https://github.com/scverse/anndataR,70ed79962db0f65f1b3cc9ecb77729ef1f472705,"Bump bencherdev/bencher from 0.6.19 to 0.6.21
+scverse,anndataR,scverse/anndataR,201,10,61,28,FALSE,https://github.com/scverse/anndataR,70ed79962db0f65f1b3cc9ecb77729ef1f472705,"Bump bencherdev/bencher from 0.6.19 to 0.6.21
 
 Bumps [bencherdev/bencher](https://github.com/bencherdev/bencher) from 0.6.19 to 0.6.21.
 - [Release notes](https://github.com/bencherdev/bencher/releases)
