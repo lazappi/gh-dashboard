@@ -20,7 +20,7 @@ lazappi,clamour-example,lazappi/clamour-example,0,0,0,0,FALSE,https://github.com
 lazappi,clustree,lazappi/clustree,261,4,14,17,FALSE,https://github.com/lazappi/clustree,NA,NA,NA
 lazappi,cookiecutter-r-analysis,lazappi/cookiecutter-r-analysis,18,1,0,5,FALSE,https://github.com/lazappi/cookiecutter-r-analysis,NA,NA,NA
 lazappi,doilinker,lazappi/doilinker,5,1,2,0,FALSE,https://github.com/lazappi/doilinker,NA,NA,NA
-lazappi,gh-dashboard,lazappi/gh-dashboard,1,1,0,1,FALSE,https://github.com/lazappi/gh-dashboard,a72c3cb957a3c2ca6fcf654d6da9834a7585219a,Re-build status page,[![](https://github.com/lazappi/gh-dashboard/workflows/Render%20Status/badge.svg)](https://github.com/lazappi/gh-dashboard/actions/runs/51522027120)
+lazappi,gh-dashboard,lazappi/gh-dashboard,1,1,0,1,FALSE,https://github.com/lazappi/gh-dashboard,7f7ce5e49406e59ecc9f35daeacbfcd2ff9911d6,Re-build status page,[![](https://github.com/lazappi/gh-dashboard/workflows/Render%20Status/badge.svg)](https://github.com/lazappi/gh-dashboard/actions/runs/51734949693)
 lazappi,gi2017-twitter,lazappi/gi2017-twitter,0,1,0,0,FALSE,https://github.com/lazappi/gi2017-twitter,NA,NA,NA
 lazappi,gi2018-twitter,lazappi/gi2018-twitter,0,1,0,1,FALSE,https://github.com/lazappi/gi2018-twitter,NA,NA,NA
 lazappi,git-cleanup,lazappi/git-cleanup,1,1,0,0,FALSE,https://github.com/lazappi/git-cleanup,NA,NA,NA
@@ -52,31 +52,42 @@ lazappi,tidydirectory,lazappi/tidydirectory,1,1,0,0,FALSE,https://github.com/laz
 lazappi,twitter-stats,lazappi/twitter-stats,2,1,0,7,FALSE,https://github.com/lazappi/twitter-stats,NA,NA,NA
 lazappi,wcplot,lazappi/wcplot,0,1,0,0,FALSE,https://github.com/lazappi/wcplot,NA,NA,NA
 lazappi,workshop-notes,lazappi/workshop-notes,0,1,0,0,FALSE,https://github.com/lazappi/workshop-notes,NA,NA,NA
-scRNA-tools,scRNA-tools,scRNA-tools/scRNA-tools,344,18,9,87,FALSE,https://github.com/scRNA-tools/scRNA-tools,28edc07db90393018dfbfa522a3b892e4c3f52c4,"Merge pull request #309 from dnncha/codex/add-dotmatch
+scRNA-tools,scRNA-tools,scRNA-tools/scRNA-tools,344,18,9,86,FALSE,https://github.com/scRNA-tools/scRNA-tools,28edc07db90393018dfbfa522a3b892e4c3f52c4,"Merge pull request #309 from dnncha/codex/add-dotmatch
 
-Add DotMatch for CRISPR guide-capture assignment",[![](https://github.com/scRNA-tools/scRNA-tools/workflows/Build-site/badge.svg)](https://github.com/scRNA-tools/scRNA-tools/actions/runs/51301245763)
-scverse,anndataR,scverse/anndataR,201,10,61,28,FALSE,https://github.com/scverse/anndataR,6f81849db979caeafa2d07641e79119fc42f0c74,"Work around the Windows setup failure and use a percentage threshold for memory benchmarks (#630)
+Add DotMatch for CRISPR guide-capture assignment",[![](https://github.com/scRNA-tools/scRNA-tools/workflows/Build-site/badge.svg)](https://github.com/scRNA-tools/scRNA-tools/actions/runs/51561034446)
+scverse,anndataR,scverse/anndataR,201,10,62,28,FALSE,https://github.com/scverse/anndataR,045aeb18e1ed6afc46faf8d2504bb5c44501b7c1,Merge branch 'devel' into write-nullable-string-columns,[![](https://github.com/scverse/anndataR/workflows/Test%20R-universe/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51576426603)
+scverse,anndataR,scverse/anndataR,201,10,62,28,FALSE,https://github.com/scverse/anndataR,7f13d39317fd56a1723dc8afbb14ed1098687f4b,"Fix `write_zarr()` writing integers in the narrowest type that holds the values (#634)
 
-* Only consider binary packages while setting up R on Windows
+* Test that expect_equal_py() fails for values that differ
 
-BiocManager::install(version = ""3.25"") stops in the setup-bioc action with ""subscript out of bounds"": R-devel compares the binary with the source packages, and part of the Bioconductor 3.25 Windows binaries have no source package.
+* Compare values in expect_equal_py()
 
-* Use a percentage threshold for the memory benchmarks
+The branches that compared values tested for class names that reticulate
+objects don't have, so only the Python type was compared. The comparison
+is now done in Python, on type, shape, dtype, missing values and values,
+and fails for a type it doesn't know.
 
-Memory is the same from run to run, so the t-test raised an alert for increases of 0.03% and 1%. Alert on an increase of more than 5% instead.",[![](https://github.com/scverse/anndataR/workflows/R-CMD-check-bioc/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910866) [![](https://github.com/scverse/anndataR/workflows/Benchmarks%20(base)/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910826) [![](https://github.com/scverse/anndataR/workflows/lint/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910816) [![](https://github.com/scverse/anndataR/workflows/pkgdown/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910834) [![](https://github.com/scverse/anndataR/workflows/test-coverage.yaml/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50494910859)
-scverse,anndataR,scverse/anndataR,201,10,61,28,FALSE,https://github.com/scverse/anndataR,70ed79962db0f65f1b3cc9ecb77729ef1f472705,"Bump bencherdev/bencher from 0.6.19 to 0.6.21
+* Record the differences that expect_equal_py() now finds as known issues
 
-Bumps [bencherdev/bencher](https://github.com/bencherdev/bencher) from 0.6.19 to 0.6.21.
-- [Release notes](https://github.com/bencherdev/bencher/releases)
-- [Commits](https://github.com/bencherdev/bencher/compare/v0.6.19...v0.6.21)
+* Look up known issues for obs and var in their own write test
 
----
-updated-dependencies:
-- dependency-name: bencherdev/bencher
-  dependency-version: 0.6.21
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+The test asked for the slots obsp and varp, so a known issue for obs or
+var never matched.
 
-Signed-off-by: dependabot[bot] <support@github.com>",[![](https://github.com/scverse/anndataR/workflows/Test%20R-universe/badge.svg)](https://github.com/scverse/anndataR/actions/runs/50885194565)
+* Add a NEWS entry for the comparison in the roundtrip tests
+
+* Test that integers are written to Zarr in the types write_h5ad() uses
+
+* Write integers to Zarr in the types write_h5ad() uses
+
+Rarr picks the narrowest integer type that holds the values when it isn't
+given one, e.g. uint8. Python computes in the type it reads, so 200 + 200
+in such an array is 144. Dense arrays, nullable integers, categorical
+codes and scalars are now int64, and the indices of sparse matrices int32.
+
+* Add a NEWS entry for the integer types in Zarr
+
+* Add the PR number to the NEWS entry
+
+* Add the PR number to the NEWS entry",[![](https://github.com/scverse/anndataR/workflows/R-CMD-check-bioc/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545926) [![](https://github.com/scverse/anndataR/workflows/Benchmarks%20(base)/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545976) [![](https://github.com/scverse/anndataR/workflows/lint/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545918) [![](https://github.com/scverse/anndataR/workflows/pkgdown/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545902) [![](https://github.com/scverse/anndataR/workflows/test-coverage.yaml/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545775)
 theislab,zellkonverter,theislab/zellkonverter,209,1,20,31,FALSE,https://github.com/theislab/zellkonverter,f948f04acf017a805bad94b3f3123f1931307d97,Bump version and update NEWS,[![](https://github.com/theislab/zellkonverter/workflows/R-CMD-check-bioc/badge.svg)](https://github.com/theislab/zellkonverter/actions/runs/42836345176)
