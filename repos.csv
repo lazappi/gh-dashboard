@@ -20,7 +20,7 @@ lazappi,clamour-example,lazappi/clamour-example,0,0,0,0,FALSE,https://github.com
 lazappi,clustree,lazappi/clustree,261,4,14,17,FALSE,https://github.com/lazappi/clustree,NA,NA,NA
 lazappi,cookiecutter-r-analysis,lazappi/cookiecutter-r-analysis,18,1,0,5,FALSE,https://github.com/lazappi/cookiecutter-r-analysis,NA,NA,NA
 lazappi,doilinker,lazappi/doilinker,5,1,2,0,FALSE,https://github.com/lazappi/doilinker,NA,NA,NA
-lazappi,gh-dashboard,lazappi/gh-dashboard,1,1,0,1,FALSE,https://github.com/lazappi/gh-dashboard,c15e4c0b6f6365afc79f055c9f9f18c3a404d696,Re-build status page,[![](https://github.com/lazappi/gh-dashboard/workflows/Render%20Status/badge.svg)](https://github.com/lazappi/gh-dashboard/actions/runs/52237365531)
+lazappi,gh-dashboard,lazappi/gh-dashboard,1,1,0,1,FALSE,https://github.com/lazappi/gh-dashboard,f30cdda53e7ffd9703be3a075d467d237bab8ddd,Re-build status page,[![](https://github.com/lazappi/gh-dashboard/workflows/Render%20Status/badge.svg)](https://github.com/lazappi/gh-dashboard/actions/runs/52692189466)
 lazappi,gi2017-twitter,lazappi/gi2017-twitter,0,1,0,0,FALSE,https://github.com/lazappi/gi2017-twitter,NA,NA,NA
 lazappi,gi2018-twitter,lazappi/gi2018-twitter,0,1,0,1,FALSE,https://github.com/lazappi/gi2018-twitter,NA,NA,NA
 lazappi,git-cleanup,lazappi/git-cleanup,1,1,0,0,FALSE,https://github.com/lazappi/git-cleanup,NA,NA,NA
@@ -54,40 +54,102 @@ lazappi,wcplot,lazappi/wcplot,0,1,0,0,FALSE,https://github.com/lazappi/wcplot,NA
 lazappi,workshop-notes,lazappi/workshop-notes,0,1,0,0,FALSE,https://github.com/lazappi/workshop-notes,NA,NA,NA
 scRNA-tools,scRNA-tools,scRNA-tools/scRNA-tools,344,18,9,86,FALSE,https://github.com/scRNA-tools/scRNA-tools,28edc07db90393018dfbfa522a3b892e4c3f52c4,"Merge pull request #309 from dnncha/codex/add-dotmatch
 
-Add DotMatch for CRISPR guide-capture assignment",[![](https://github.com/scRNA-tools/scRNA-tools/workflows/Build-site/badge.svg)](https://github.com/scRNA-tools/scRNA-tools/actions/runs/52091592239)
-scverse,anndataR,scverse/anndataR,201,10,62,28,FALSE,https://github.com/scverse/anndataR,045aeb18e1ed6afc46faf8d2504bb5c44501b7c1,Merge branch 'devel' into write-nullable-string-columns,[![](https://github.com/scverse/anndataR/workflows/Test%20R-universe/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51576426603)
-scverse,anndataR,scverse/anndataR,201,10,62,28,FALSE,https://github.com/scverse/anndataR,7f13d39317fd56a1723dc8afbb14ed1098687f4b,"Fix `write_zarr()` writing integers in the narrowest type that holds the values (#634)
+Add DotMatch for CRISPR guide-capture assignment",[![](https://github.com/scRNA-tools/scRNA-tools/workflows/Build-site/badge.svg)](https://github.com/scRNA-tools/scRNA-tools/actions/runs/52503195771)
+scverse,anndataR,scverse/anndataR,201,10,63,28,FALSE,https://github.com/scverse/anndataR,45a2051ffc4e25bc16e77c491971ecc215205923,"Bump bencherdev/bencher from 0.6.19 to 0.6.23
 
-* Test that expect_equal_py() fails for values that differ
+Bumps [bencherdev/bencher](https://github.com/bencherdev/bencher) from 0.6.19 to 0.6.23.
+- [Release notes](https://github.com/bencherdev/bencher/releases)
+- [Commits](https://github.com/bencherdev/bencher/compare/v0.6.19...v0.6.23)
 
-* Compare values in expect_equal_py()
+---
+updated-dependencies:
+- dependency-name: bencherdev/bencher
+  dependency-version: 0.6.23
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-The branches that compared values tested for class names that reticulate
-objects don't have, so only the Python type was compared. The comparison
-is now done in Python, on type, shape, dtype, missing values and values,
-and fails for a type it doesn't know.
+Signed-off-by: dependabot[bot] <support@github.com>",[![](https://github.com/scverse/anndataR/workflows/Test%20R-universe/badge.svg)](https://github.com/scverse/anndataR/actions/runs/52600821482)
+scverse,anndataR,scverse/anndataR,201,10,63,28,FALSE,https://github.com/scverse/anndataR,4839b22ad887bd04f1ab36ddac601944bcc5ae7a,"Backport fixes to Bioc 3.24 - anndataR 1.4.1 (#639)
 
-* Record the differences that expect_equal_py() now finds as known issues
+* Fix test failures with DelayedArray 0.41.1 and reticulate 1.48.0 (#629)
 
-* Look up known issues for obs and var in their own write test
+* Call t() instead of DelayedArray::t()
 
-The test asked for the slots obsp and varp, so a known issue for obs or
-var never matched.
+DelayedArray 0.41.1 no longer re-exports t(), which is defined in S4Arrays, so as_AnnData() failed on a SingleCellExperiment with DelayedArray assays.
 
-* Add a NEWS entry for the comparison in the roundtrip tests
+* Drop the dim of converted nullable string arrays in tests
 
-* Test that integers are written to Zarr in the types write_h5ad() uses
+With pandas 3, reticulate 1.48.0 converts a pandas string array to a character array with a dim instead of a list, and unlist() leaves that dim in place.
 
-* Write integers to Zarr in the types write_h5ad() uses
+* Reword the comment on converting nullable string arrays
 
-Rarr picks the narrowest integer type that holds the values when it isn't
-given one, e.g. uint8. Python computes in the type it reads, so 200 + 200
-in such an array is 144. Dense arrays, nullable integers, categorical
-codes and scalars are now int64, and the indices of sparse matrices int32.
+* Apply suggestion from @rcannood
 
-* Add a NEWS entry for the integer types in Zarr
+(cherry picked from commit 9b3192d2021db70a1b556f8891bde08e1b2a2a5f)
+
+* Avoid transposing `ZarrSparseMatrix` (#636)
+
+Adapted for RELEASE_3_24: require ZarrArray >= 1.2.2, the release that
+backports the same change, instead of 1.3.3, and keep the Rarr pin.
+
+(cherry picked from commit 8c4ae57fc593a679645d2bafcb490c2f7c07461e)
+
+* Test that converting to Python keeps obs and var when X is set
+
+(cherry picked from commit 01abfda42855ff100fa45e23cf9f2eab8c232e82)
+
+* Keep obs and var when converting an AnnData with X to Python
+
+(cherry picked from commit 921f7427304c9dc17b7307d4725bff27be650e15)
+
+* Move the obs/var conversion to reticulate_helpers.R
+
+(cherry picked from commit 6f9cbb1726d6efeec0b6fb17b05bd5792b073d01)
+
+* Reject ""."" and "".."" keys that escape the element on write (#627)
+
+Element names and the keys of mappings and data frames become path
+segments on disk. In a Zarr store, a key such as "".."" or a column named
+""../.."" pointed outside the element, and write_zarr_element() deleted the
+target before writing it: writing a table into a SpatialData-style store
+deleted the other tables next to it. In an H5AD file, a ""."" key resolves
+to the parent group, so the value was dropped, and a ""."" data frame
+column made the whole data frame unreadable in R and Python.
+
+check_element_path() now rejects these segments before anything is
+written, following Python anndata: ""."" and "".."" for Zarr, and ""."" for
+H5AD, where "".."" is an ordinary link name. write_elem() and the group
+argument of HDF5AnnData use the same rules.
+
+(cherry picked from commit d9644b26aad7957f971ec70076b49cbf94876840)
+
+* Bump version to 1.4.1 and update NEWS
+
+* Check RELEASE_3_24 against Bioconductor 3.24 only
+
+The R-universe workflow and test coverage installed Bioconductor devel
+packages (Rarr 2.3.x, ZarrArray 1.3.x), which this branch doesn't target.
+Skip the R-universe workflow for RELEASE_x_y branches and pull requests into
+them, and run test coverage against the branch's Bioconductor version, as
+R-CMD-check-bioc already does.
+
+---------
+
+Co-authored-by: Artür Manukyan <artur-man@hotmail.com>",[![](https://github.com/scverse/anndataR/workflows/R-CMD-check-bioc/badge.svg)](https://github.com/scverse/anndataR/actions/runs/52590707986)
+scverse,anndataR,scverse/anndataR,201,10,63,28,FALSE,https://github.com/scverse/anndataR,6a674c4f4dc0f90144103532963b561a57bbe4c8,"Keep `obs` and `var` when converting an AnnData with `X` to Python (#638)
+
+* Test that converting to Python keeps obs and var when X is set
+
+* Keep obs and var when converting an AnnData with X to Python
 
 * Add the PR number to the NEWS entry
 
-* Add the PR number to the NEWS entry",[![](https://github.com/scverse/anndataR/workflows/R-CMD-check-bioc/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545926) [![](https://github.com/scverse/anndataR/workflows/Benchmarks%20(base)/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545976) [![](https://github.com/scverse/anndataR/workflows/lint/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545918) [![](https://github.com/scverse/anndataR/workflows/pkgdown/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545902) [![](https://github.com/scverse/anndataR/workflows/test-coverage.yaml/badge.svg)](https://github.com/scverse/anndataR/actions/runs/51564545775)
+* Move the obs/var conversion to reticulate_helpers.R
+
+* Test the obs and var names ReticulateAnnData$new() creates
+
+* Create obs and var the same way with and without X in ReticulateAnnData$new()
+
+* Add the PR number to the NEWS entry",[![](https://github.com/scverse/anndataR/workflows/Benchmarks%20(base)/badge.svg)](https://github.com/scverse/anndataR/actions/runs/52447700775) [![](https://github.com/scverse/anndataR/workflows/lint/badge.svg)](https://github.com/scverse/anndataR/actions/runs/52447700811) [![](https://github.com/scverse/anndataR/workflows/pkgdown/badge.svg)](https://github.com/scverse/anndataR/actions/runs/52447700754) [![](https://github.com/scverse/anndataR/workflows/test-coverage.yaml/badge.svg)](https://github.com/scverse/anndataR/actions/runs/52447700716)
 theislab,zellkonverter,theislab/zellkonverter,209,1,20,31,FALSE,https://github.com/theislab/zellkonverter,f948f04acf017a805bad94b3f3123f1931307d97,Bump version and update NEWS,[![](https://github.com/theislab/zellkonverter/workflows/R-CMD-check-bioc/badge.svg)](https://github.com/theislab/zellkonverter/actions/runs/42836345176)
